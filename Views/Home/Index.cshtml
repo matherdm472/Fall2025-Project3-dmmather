@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<h1>Movie & Actor Management</h1>
+
+<p>Manage movies, actors, and their relationships.</p>
+
+<div class="mt-4">
+    <a asp-controller="Movies" asp-action="Index" class="btn btn-primary">Movies</a>
+    <a asp-controller="Actors" asp-action="Index" class="btn btn-primary">Actors</a>
+    <a asp-controller="ActorMovies" asp-action="Index" class="btn btn-primary">Relationships</a>
+</div>

@@ -1,0 +1,100 @@
+@model Fall2025_Project3_dmmather.ViewModels.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h1>@Model.Movie.Title</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Poster
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Movie.Poster != null && Model.Movie.Poster.Length > 0)
+            {
+                <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.Movie.Poster)" 
+                     alt="@Model.Movie.Title" 
+                     style="max-width: 300px; max-height: 450px;" />
+            }
+            else
+            {
+                <span class="text-muted">No poster available</span>
+            }
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.Genre)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Movie.Genre)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.YearOfRelease)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Movie.YearOfRelease)
+        </dd>
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Movie.IMDBHyperlink)
+        </dt>
+        <dd class="col-sm-10">
+            <a href="@Model.Movie.IMDBHyperlink" target="_blank">@Model.Movie.IMDBHyperlink</a>
+        </dd>
+        <dt class="col-sm-2">
+            Actors
+        </dt>
+        <dd class="col-sm-10">
+            @if (Model.Actors.Any())
+            {
+                <ul>
+                    @foreach (var actor in Model.Actors)
+                    {
+                        <li><a asp-controller="Actors" asp-action="Details" asp-route-id="@actor.Id">@actor.Name</a></li>
+                    }
+                </ul>
+            }
+            else
+            {
+                <span class="text-muted">No actors associated with this movie</span>
+            }
+        </dd>
+    </dl>
+</div>
+
+<div class="mt-5">
+    <h2>Reviews</h2>
+    <h3>Overall Sentiment: <span class="badge bg-@(Model.OverallSentiment == "Positive" ? "success" : Model.OverallSentiment == "Negative" ? "danger" : "secondary")">@Model.OverallSentiment</span></h3>
+    
+    @if (Model.Reviews.Any())
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th>Review</th>
+                    <th>Sentiment</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var review in Model.Reviews)
+                {
+                    <tr>
+                        <td>@review.Review</td>
+                        <td>@review.CompoundScore.ToString("F4")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p class="text-muted">No reviews available</p>
+    }
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.Movie.Id" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+

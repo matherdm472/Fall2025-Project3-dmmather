@@ -1,0 +1,31 @@
+@model Fall2025_Project3_dmmather.Models.ActorMovie
+
+@{
+    ViewData["Title"] = "Relationship Details";
+}
+
+<h1>Relationship Details</h1>
+
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-2">
+            Actor
+        </dt>
+        <dd class="col-sm-10">
+            <a asp-controller="Actors" asp-action="Details" asp-route-id="@Model.ActorId">@Model.Actor.Name</a>
+        </dd>
+        <dt class="col-sm-2">
+            Movie
+        </dt>
+        <dd class="col-sm-10">
+            <a asp-controller="Movies" asp-action="Details" asp-route-id="@Model.MovieId">@Model.Movie.Title</a>
+        </dd>
+    </dl>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-actorId="@Model.ActorId" asp-route-movieId="@Model.MovieId" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
+

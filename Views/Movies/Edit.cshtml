@@ -1,0 +1,66 @@
+@model Fall2025_Project3_dmmather.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h1>Edit Movie</h1>
+
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="All" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            <div class="form-group mb-3">
+                <label asp-for="Title" class="control-label"></label>
+                <input asp-for="Title" class="form-control" />
+                <span asp-validation-for="Title" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="IMDBHyperlink" class="control-label"></label>
+                <input asp-for="IMDBHyperlink" class="form-control" />
+                <span asp-validation-for="IMDBHyperlink" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="Genre" class="control-label"></label>
+                <input asp-for="Genre" class="form-control" />
+                <span asp-validation-for="Genre" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label asp-for="YearOfRelease" class="control-label"></label>
+                <input asp-for="YearOfRelease" class="form-control" />
+                <span asp-validation-for="YearOfRelease" class="text-danger"></span>
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Current Poster</label>
+                @if (Model.Poster != null && Model.Poster.Length > 0)
+                {
+                    <div>
+                        <img src="data:image/jpeg;base64,@Convert.ToBase64String(Model.Poster)" 
+                             alt="@Model.Title" 
+                             style="max-width: 200px; max-height: 300px;" />
+                    </div>
+                }
+                else
+                {
+                    <p class="text-muted">No poster currently</p>
+                }
+            </div>
+            <div class="form-group mb-3">
+                <label class="control-label">Upload New Poster (optional)</label>
+                <input type="file" name="posterFile" class="form-control" accept="image/*" />
+                <small class="form-text text-muted">Leave empty to keep current poster</small>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+

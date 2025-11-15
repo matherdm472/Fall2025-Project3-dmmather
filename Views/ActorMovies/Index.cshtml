@@ -1,0 +1,42 @@
+@model IEnumerable<Fall2025_Project3_dmmather.Models.ActorMovie>
+
+@{
+    ViewData["Title"] = "Actor-Movie Relationships";
+}
+
+<h1>Actor-Movie Relationships</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Create New Relationship</a>
+</p>
+<table class="table table-striped table-hover">
+    <thead>
+        <tr>
+            <th>
+                Actor
+            </th>
+            <th>
+                Movie
+            </th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                <a asp-controller="Actors" asp-action="Details" asp-route-id="@item.ActorId">@item.Actor.Name</a>
+            </td>
+            <td>
+                <a asp-controller="Movies" asp-action="Details" asp-route-id="@item.MovieId">@item.Movie.Title</a>
+            </td>
+            <td>
+                <a asp-action="Details" asp-route-actorId="@item.ActorId" asp-route-movieId="@item.MovieId" class="btn btn-sm btn-info">Details</a>
+                <a asp-action="Edit" asp-route-actorId="@item.ActorId" asp-route-movieId="@item.MovieId" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-action="Delete" asp-route-actorId="@item.ActorId" asp-route-movieId="@item.MovieId" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
+
